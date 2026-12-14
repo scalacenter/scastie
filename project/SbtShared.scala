@@ -35,7 +35,7 @@ object SbtShared {
     val latest310  = "3.10.1"
     val scala313   = "3.1.3"
     val prevStableLTS = latest33
-    val prevLatestLTS = "3.3.9"
+    val prevLatestLTS = "3.3.10-RC1"
     val stableLTS     = "3.9.0"
     val stableNext    = latest310
     val latestLTS     = "3.9.0"
