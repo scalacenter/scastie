@@ -1,0 +1,377 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+
+# --- Section: Topbar ---
+msgid "topbar.feedback"
+msgstr "Feedback"
+
+msgid "topbar.gitter"
+msgstr "Scasties Gitter"
+
+msgid "topbar.github_issues"
+msgstr "GitHub-Issues"
+
+msgid "topbar.language_label"
+msgstr "Sprache: "
+
+msgid "topbar.login"
+msgstr "Anmelden"
+
+msgid "topbar.feedback_tooltip"
+msgstr "Öffne den Gitter.im-Chat, um uns Feedback zu geben"
+
+msgid "topbar.github_tooltip"
+msgstr "Neues Issue auf GitHub erstellen"
+
+msgid "topbar.snippets"
+msgstr "Snippets"
+
+msgid "topbar.snippets_tooltip"
+msgstr "Zu deinen Code-Snippets gehen"
+
+msgid "topbar.logout"
+msgstr "Abmelden"
+
+# --- Section: Code Snippets ---
+msgid "snippets.delete"
+msgstr "Löschen"
+
+msgid "snippets.share"
+msgstr "Teilen"
+
+msgid "snippets.empty"
+msgstr "Noch keine gespeicherten Snippets!"
+
+msgid "snippets.saved"
+msgstr "Gespeicherte Code-Snippets"
+
+msgid "snippets.update"
+msgstr "Aktualisieren: "
+
+# --- Section: Sidebar ---
+msgid "sidebar.editor_mode_default"
+msgstr "Standard"
+
+msgid "sidebar.theme_light"
+msgstr "Hell"
+
+msgid "sidebar.theme_dark"
+msgstr "Dunkel"
+
+msgid "sidebar.theme_dark_tooltip"
+msgstr "Dunkles Design wählen (F2)"
+
+msgid "sidebar.theme_light_tooltip"
+msgstr "Helles Design wählen (F2)"
+
+msgid "sidebar.privacy_policy"
+msgstr "Datenschutzerklärung"
+
+msgid "sidebar.privacy_policy_tooltip"
+msgstr "Datenschutzerklärung anzeigen"
+
+msgid "sidebar.help"
+msgstr "Hilfe"
+
+msgid "sidebar.help_tooltip"
+msgstr "Hilfemenü anzeigen"
+
+msgid "sidebar.status_unknown"
+msgstr "Unbekannt"
+
+msgid "sidebar.status_up"
+msgstr "Online"
+
+msgid "sidebar.status_down"
+msgstr "Offline"
+
+msgid "sidebar.status_tooltip"
+msgstr "Status der Runner anzeigen"
+
+msgid "sidebar.editor"
+msgstr "Editor"
+
+msgid "sidebar.build_settings"
+msgstr "Build-Einstellungen"
+
+# --- Section: Login Window ---
+msgid "sidebar.login_title"
+msgstr "Bei Scastie anmelden"
+
+msgid "sidebar.login_github"
+msgstr "Mit GitHub fortfahren"
+
+# The translation of `privacy policy` must remain inside the curly brackets.
+msgid "sidebar.login_agreement"
+msgstr "Mit der Anmeldung akzeptierst du unsere {Datenschutzerklärung}."
+
+# --- Section: Editor Topbar ---
+msgid "editor.run"
+msgstr "Ausführen"
+
+msgid "editor.status_unknown_warning"
+msgstr "Warnung: unbekannter Status"
+
+msgid "editor.running"
+msgstr "Wird ausgeführt"
+
+msgid "editor.running_tooltip"
+msgstr "Dein Code wird ausgeführt..."
+
+msgid "editor.new_snippet_title"
+msgstr "Neues Code-Snippet"
+
+msgid "editor.new"
+msgstr "Neu"
+
+msgid "editor.new_tooltip"
+msgstr "Neues Snippet"
+
+msgid "editor.new_confirmation"
+msgstr "Möchtest du wirklich ein neues Snippet erstellen?"
+
+msgid "editor.format_tooltip"
+msgstr "Code formatieren"
+
+msgid "editor.format"
+msgstr "Formatieren"
+
+msgid "editor.clear_messages"
+msgstr "Nachrichten leeren"
+
+msgid "editor.worksheet_on_tooltip"
+msgstr "Worksheet-Modus einschalten (wertet und gibt jeden Top-Level-Ausdruck aus)"
+
+msgid "editor.worksheet_off_tooltip"
+msgstr "Worksheet-Modus ausschalten (wertet und gibt jeden Top-Level-Ausdruck aus)"
+
+msgid "editor.worksheet_unsupported"
+msgstr "Diese Konfiguration unterstützt den Worksheet-Modus nicht"
+
+msgid "editor.worksheet"
+msgstr "Worksheet"
+
+msgid "editor.download"
+msgstr "Herunterladen"
+
+msgid "editor.embed"
+msgstr "Einbetten"
+
+msgid "editor.embed_title"
+msgstr "Teile dein Code-Snippet"
+
+msgid "editor.embed_subtitle"
+msgstr "Kopiere und bette dein Code-Snippet ein"
+
+msgid "editor.share_snippet"
+msgstr "Kopiere und teile die URL deines Code-Snippets:"
+
+msgid "editor.metals_status"
+msgstr "Metals-Status"
+
+msgid "editor.metals_loading"
+msgstr "Der Compiler wird geladen"
+
+msgid "editor.metals_ready"
+msgstr "Metals ist bereit"
+
+msgid "editor.metals_disabled"
+msgstr "Metals deaktiviert"
+
+msgid "editor.metals_unsupported"
+msgstr "Nicht unterstützte Konfiguration"
+
+msgid "editor.metals_network_error"
+msgstr "Netzwerkfehler"
+
+# --- Section: Build Settings ---
+msgid "build.reset_title"
+msgstr "Build zurücksetzen"
+
+msgid "build.reset_confirmation"
+msgstr "Möchtest du den Build wirklich zurücksetzen?"
+
+msgid "build.reset"
+msgstr "Zurücksetzen"
+
+msgid "build.reset_tooltip"
+msgstr "Setze deine Konfiguration zurück"
+
+msgid "build.target"
+msgstr "Ziel"
+
+msgid "build.scala_version"
+msgstr "Scala-Version"
+
+msgid "build.libraries"
+msgstr "Bibliotheken"
+
+msgid "build.sbt_config"
+msgstr "Zusätzliche sbt-Konfiguration"
+
+msgid "build.sbt_base_config"
+msgstr "Basis-Konfiguration von sbt (schreibgeschützt)"
+
+msgid "build.sbt_plugins_config"
+msgstr "Basiskonfiguration der sbt-Plugins (schreibgeschützt)"
+
+msgid "build.enable_toolkit"
+msgstr "Toolkit aktivieren"
+
+msgid "build.search_placeholder"
+msgstr "Suche nach 'cats'"
+
+msgid "build.other"
+msgstr "Andere"
+
+# The translation of `Scala version directive on Scala-CLI documentation` must remain inside the curly brackets.
+msgid "build.scala_cli_version_doc"
+msgstr "Um eine bestimmte Version von Scala mit Scala-CLI zu verwenden, nutze Direktiven. Siehe {Scala-Versionsdirektive in der Scala-CLI-Dokumentation}."
+
+# The translation of `Dependency directive on Scala-CLI documentation` must remain inside the curly brackets.
+msgid "build.scala_cli_dependency_doc"
+msgstr "Um Bibliotheken mit Scala-CLI zu verwenden, nutze Direktiven. Siehe {Abhängigkeitsdirektive in der Scala-CLI-Dokumentation}."
+
+# --- Section: Console ---
+msgid "console.title"
+msgstr "Konsole"
+
+# --- Section: Help Window ---
+msgid "help.title"
+msgstr "Hilfe zu Scastie"
+
+msgid "help.description"
+msgstr "Scastie ist eine interaktive Spielwiese für Scala mit Unterstützung für sbt-Konfigurationen."
+
+# The translation of `keyboard shortcuts` must remain inside the curly brackets.
+msgid "help.sublime_support"
+msgstr "Der Scastie-Editor unterstützt die {Tastaturkürzel} von Sublime Text."
+
+msgid "help.editor_modes"
+msgstr "Editor-Modi"
+
+msgid "help.editor_modes_1"
+msgstr "Der Scastie-Editor unterstützt mehrere Tastatur-Modi. "
+
+msgid "help.editor_modes_2"
+msgstr "Du kannst über den Schalter in der Seitenleiste zwischen den Modi Standard, Vim und Emacs wechseln. "
+
+msgid "help.editor_modes_3"
+msgstr "Jeder Modus bietet vertraute Tastenkombinationen und Navigation für Nutzer der jeweiligen Editoren."
+
+msgid "help.save"
+msgstr "Speichern"
+
+msgid "help.save_description"
+msgstr "Führt deinen Code aus und speichert ihn."
+
+msgid "help.new_description"
+msgstr "Entfernt alle Codezeilen aus der aktuellen Editor-Instanz und setzt die sbt-Konfiguration zurück."
+
+msgid "help.clear_messages_description"
+msgstr "Entfernt alle Nachrichten aus der aktuellen Editor-Instanz."
+
+# The translation of `configuration section` must remain inside the curly brackets.
+msgid "help.format_description"
+msgstr "scalafmt übernimmt die Codeformatierung. Du kannst die Formatierung mit Kommentaren in deinem Code konfigurieren. Siehe den {Konfigurationsabschnitt}."
+
+# The code must remain inside the curly brackets.
+msgid "help.worksheet_description"
+msgstr "Der Worksheet-Modus ist Standardmäßig aktiviert und zeigt dir den Wert und den Typ jeder Zeile deines Programms. Du kannst auch HTML-Blöcke wie {html\"<h1>Hello</h1>\"} hinzufügen, um sie neben der Deklaration darzustellen."
+
+msgid "help.worksheet_packages_warning"
+msgstr "Im Worksheet-Modus kannst du keine Pakete verwenden. Wenn du diese nutzen möchtest, schalte den Modus aus und füge eine main-Methode mit println-Anweisungen hinzu."
+
+msgid "help.download_description"
+msgstr "Erstellt ein zip-Paket mit der sbt-Konfiguration für das aktuelle Snippet."
+
+msgid "help.embed_description"
+msgstr "Erstellt eine URL, die sich in externe Webseiten einbetten lässt."
+
+msgid "help.console_description"
+msgstr "Die Ausgabe deines Codes siehst du in der Scastie-Konsole."
+
+msgid "help.build_settings_description"
+msgstr "In den Build-Einstellungen kannst du die Scala-Version ändern, Bibliotheken hinzufügen, dein gewünschtes Ziel wählen und sogar deine eigene benutzerdefinierte sbt-Konfiguration hinzufügen."
+
+msgid "help.snippets_title"
+msgstr "Code-Snippets des Nutzers"
+
+msgid "help.snippets_description"
+msgstr "Deine gespeicherten Code-Snippets erscheinen hier, und du kannst sie löschen oder teilen."
+
+msgid "help.vim_commands"
+msgstr "Vim-Befehle"
+
+msgid "help.vim_description"
+msgstr "Wenn der Vim-Modus im Editor aktiviert ist, kannst du folgende Befehle in der Vim-Befehlsleiste verwenden (drücke ':' im Normalmodus):"
+
+msgid "help.vim_run"
+msgstr " — Führt deinen Code aus und speichert ihn"
+
+msgid "help.vim_format"
+msgstr " — Formatiert den Code"
+
+msgid "help.vim_clear"
+msgstr " — Löscht die Nachrichten"
+
+msgid "help.vim_help"
+msgstr " — Zeigt diesen Hilfedialog an"
+
+msgid "help.vim_navigation"
+msgstr "Du kannst im Editor auch die üblichen Vim-Navigations- und Bearbeitungsbefehle verwenden."
+
+# The translation of `Gitter` must remain inside the curly brackets.
+msgid "help.feedback_description"
+msgstr "Du kannst unserem {Gitter}-Kanal beitreten und Issues senden."
+
+msgid "help.buildinfo"
+msgstr "BuildInfo"
+
+# The repository name `scalacenter/scastie` must remain inside the curly brackets.
+msgid "help.github_info"
+msgstr "Auch auf GitHub unter {scalacenter/scastie} verfügbar."
+
+msgid "help.license"
+msgstr "Lizenz"
+
+msgid "help.original_idea"
+msgstr "Scastie basiert auf einer ursprünglichen Idee von Aleh Aleshka (OlegYch)"
+
+# --- Section: Status ---
+msgid "status.no_task"
+msgstr "Keine Aufgabe wird ausgeführt"
+
+msgid "status.task"
+msgstr "Aufgabe"
+
+msgid "status.different_config"
+msgstr "Andere Konfiguration"
+
+msgid "status.same_config"
+msgstr "Gleiche Konfiguration"
+
+msgid "status.different_target"
+msgstr "Anderes Ziel"
+
+msgid "status.sbt_runners"
+msgstr "sbt-Runners"
+
+msgid "status.scala_cli_runners"
+msgstr "Scala-CLI-Runners"
+
+msgid "status.running"
+msgstr "Wird ausgeführt"
+
+msgid "status.idle"
+msgstr "Untätig"

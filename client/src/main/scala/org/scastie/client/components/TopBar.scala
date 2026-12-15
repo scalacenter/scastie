@@ -107,7 +107,9 @@ object TopBar {
             },
             option(value := "en", "English"),
             option(value := "ja", "日本語"),
-            option(value := "pt-BR", "Português BR")
+            option(value := "pt-BR", "Português BR"),
+            option(value := "es", "Español"),
+            option(value := "de-DE", "Deutsch DE")
           )
         ),
         profileButton
