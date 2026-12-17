@@ -39,7 +39,7 @@ object SbtShared {
     val stableLTS     = "3.9.0"
     val stableNext    = latest310
     val latestLTS     = "3.9.0"
-    val latestNext    = "3.10.2-RC2"
+    val latestNext    = "3.10.2-RC3"
     val js         = latest213
     val sbt        = latest212
     val jvm        = latest213
@@ -75,7 +75,7 @@ object SbtShared {
   val gitHashNow    = gitHash()
   val gitIsDirtyNow = gitIsDirty()
 
-  val versionBase = "1.1.2"
+  val versionBase = "1.1.3"
 
   val versionNow = {
     if (gitIsDirtyNow) versionBase + "-SNAPSHOT"
