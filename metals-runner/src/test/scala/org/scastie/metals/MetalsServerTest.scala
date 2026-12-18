@@ -82,13 +82,15 @@ class MetalsServerTest extends CatsEffectSuite {
                |  printl@@
                |}
           """.stripMargin,
-      expected = List(
-        Right("Prints a newline character on the default output."),
-        Right("""Prints out an object to the default output, followed by a newline character.
-                |
-                |
-                |**Parameters**
-                |- `x`: the object to print.""".stripMargin)
+      compat = forEachTarget(target =>
+        List(
+          Right(s"Prints ${printlnNewline(target)} on the default output."),
+          Right(s"""Prints out an object to the default output, followed by ${printlnNewline(target)}.
+                   |
+                   |
+                   |**Parameters**
+                   |- `x`: the object to print.""".stripMargin)
+        )
       )
     )
   }
@@ -129,10 +131,31 @@ class MetalsServerTest extends CatsEffectSuite {
                |  def hello = prin@@tln()
                |}
           """.stripMargin,
-      expected = MarkupContent(
-        "markdown",
-        "```scala\ndef println(): Unit\n```\nPrints a newline character on the default output."
-      ).asRight
+      compat = forEachTarget(target =>
+        MarkupContent(
+          "markdown",
+          s"```scala\ndef println(): Unit\n```\nPrints ${printlnNewline(target)} on the default output."
+        ).asRight
+      )
+    )
+  }
+
+  test("Hover docs are not shared between Scala versions") {
+    val targets = List("3.9.0", "3.9.1-RC1", "3.9.0", "3.10.0", "3.10.1").map(Scala3.apply)
+    testHover(
+      testTargets = targets,
+      code = """object M {
+               |  def hello = prin@@tln()
+               |}
+          """.stripMargin,
+      compat = forEachTarget(
+        target =>
+          MarkupContent(
+            "markdown",
+            s"```scala\ndef println(): Unit\n```\nPrints ${printlnNewline(target)} on the default output."
+          ).asRight,
+        targets
+      )
     )
   }
 
@@ -216,17 +239,19 @@ class MetalsServerTest extends CatsEffectSuite {
                |  def hello = println(@@)
                |}
           """.stripMargin,
-      expected = Set(
-        TestSignatureHelp(
-          "println(x: Any): Unit",
-          """Prints out an object to the default output, followed by a newline character.
-            |
-            |
-            |**Parameters**
-            |- `x`: the object to print.""".stripMargin
-        ),
-        TestSignatureHelp("println(): Unit", "Prints a newline character on the default output.")
-      ).asRight
+      compat = forEachTarget(target =>
+        Set(
+          TestSignatureHelp(
+            "println(x: Any): Unit",
+            s"""Prints out an object to the default output, followed by ${printlnNewline(target)}.
+               |
+               |
+               |**Parameters**
+               |- `x`: the object to print.""".stripMargin
+          ),
+          TestSignatureHelp("println(): Unit", s"Prints ${printlnNewline(target)} on the default output.")
+        ).asRight
+      )
     )
   }
 

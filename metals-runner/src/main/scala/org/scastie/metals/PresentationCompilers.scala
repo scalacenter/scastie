@@ -63,7 +63,7 @@ object BlockingServiceLoader {
  *
  * To properly provide all capabilities with documentation or enable resolution of symbol definition iterator
  * also handles creation of all necessary components:
- *  - SymbolIndex - shared by all presentation compilers enabling its search with `symbols`
+ *  - SymbolIndex - one per Scala version, shared by its presentation compilers enabling search with `symbols`
  *  - Docstrings - responsible for providing markdown javadoc for `symbol`
  *
  * IMPORTANT, Presentation compilers are stored to make sure we are not loading same classes with Classloader.
@@ -75,18 +75,24 @@ class PresentationCompilers(metalsWorkingDirectory: Path) {
   // service loader must be blocking as it's not thread safe
   private val serviceLoader: IO[BlockingServiceLoader] = Semaphore[IO](1).map(BlockingServiceLoader.instance)
 
-  val index = OnDemandSymbolIndex.empty()(
-    using EmptyReportContext
-  )
-
   given reportContext: ReportContext = EmptyReportContext
 
-  val docs = new Docstrings(index)
+  // Symbols such as `scala/Predef.println().` are the same in every Scala version but their docs differ,
+  // so a shared index would serve the docs of whichever version was indexed first.
+  private val indexes: TrieMap[String, (OnDemandSymbolIndex, Docstrings)] = TrieMap.empty
 
-  JdkSources().foreach(jdk => index.addSourceJar(jdk, Scala213))
+  // Indexing the JDK sources is slow, so it is done once and copied into every index.
+  private val jdkToplevels = JdkSources().toOption.toList.map(jdk =>
+    jdk -> OnDemandSymbolIndex.empty().addSourceJar(jdk, Scala213).flatMap(r => r.topLevels.map(_ -> r.path))
+  )
+
+  private def newIndex(): (OnDemandSymbolIndex, Docstrings) =
+    val index = OnDemandSymbolIndex.empty()
+    jdkToplevels.foreach(index.addIndexedSourceJar(_, _, Scala213))
+    (index, new Docstrings(index))
 
   def createPresentationCompiler(classpath: Seq[Path], version: String, mtags: MtagsBinaries): IO[PresentationCompiler | RawPresentationCompiler] =
-    prepareClasspathSearch(classpath, version) >>= { classpathSearch =>
+    prepareClasspathSearch(classpath, version) >>= { (classpathSearch, docs) =>
       (mtags match {
         case MtagsBinaries.BuildIn              => IO(ScalaPresentationCompiler(classpath = classpath))
         case artifacts: MtagsBinaries.Artifacts => presentationCompiler(artifacts, classpath)
@@ -102,13 +108,14 @@ class PresentationCompilers(metalsWorkingDirectory: Path) {
       }
     }
 
-  private def prepareClasspathSearch(classpath: Seq[Path], version: String): IO[ClasspathSearch] = IO {
+  private def prepareClasspathSearch(classpath: Seq[Path], version: String): IO[(ClasspathSearch, Docstrings)] = IO {
+    val (index, docs) = indexes.getOrElseUpdate(version, newIndex())
     classpath.filter(isSourceJar).foreach { path => {
       val libVersion = ScalaVersions.scalaBinaryVersionFromJarName(path.getFileName.toString).getOrElse(version)
       index.addSourceJar(AbsolutePath(path), ScalaVersions.dialectForScalaVersion(libVersion, true))
     }}
 
-    ClasspathSearch.fromClasspath(classpath.filterNot(isSourceJar), ExcludedPackagesHandler.default)
+    (ClasspathSearch.fromClasspath(classpath.filterNot(isSourceJar), ExcludedPackagesHandler.default), docs)
   }
 
   private def isSourceJar(jarFile: Path): Boolean = {
