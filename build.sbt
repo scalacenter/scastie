@@ -11,7 +11,6 @@ val akkaHttpVersion = "10.2.9"
 
 addCommandAlias("startAll", "scalaCliRunner/reStart;sbtRunner/reStart;server/reStart;metalsRunner/reStart;client/fastLinkJS")
 addCommandAlias("startAllProd", "scalaCliRunner/reStart;sbtRunner/reStart;metalsRunner/reStart;server/buildTreesitterWasm;server/fullLinkJS/reStart")
-addCommandAlias("ciTest", "balancer/test;instrumentation/test;metalsRunner/test;sbtRunner/test;scalaCliRunner/test;server/test;storage/test;utils/test;publishLocal;sbtRunner/docker/dockerfile;scalaCliRunner/docker/dockerfile;metalsRunner/docker/dockerfile;server/Universal/packageBin")
 
 val yarnBuild = taskKey[Unit]("builds es modules with `yarn build`")
 

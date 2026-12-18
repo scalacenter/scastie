@@ -8,12 +8,26 @@ env:
   MUNIT_FLAKY_OK: true
 
 jobs:
-  tests:
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: metals-runner
+            command: metalsRunner/test;metalsRunner/docker/dockerfile
+          - name: sbt-runner
+            command: sbtRunner/test;sbtRunner/docker/dockerfile
+          - name: scala-cli-runner
+            command: scalaCliRunner/test;scalaCliRunner/docker/dockerfile
+          - name: server
+            command: balancer/test;instrumentation/test;server/test;storage/test;utils/test;publishLocal;server/Universal/packageBin
+    name: test (${{ matrix.name }})
     steps:
     - uses: actions/checkout@v4
 
     - name: Cache ScalablyTyped
+      if: matrix.name == 'server'
       uses: actions/cache@v4
       with:
         path: |
@@ -24,6 +38,7 @@ jobs:
           scalablytyped-${{ runner.os }}-
 
     - name: Start mongodb
+      if: matrix.name == 'server'
       uses: supercharge/mongodb-github-action@1.12.1
 
     - uses: cachix/install-nix-action@v24
@@ -35,4 +50,12 @@ jobs:
         apps: sbt bloop
     - name: Run tests
       run: |
-        nix-shell --command "yarn install && sbt -DSnippetsContainerTest.mongo=true ciTest"
+        nix-shell --command "yarn install && sbt -DSnippetsContainerTest.mongo=true '${{ matrix.command }}'"
+
+  tests:
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+    - if: needs.test.result != 'success'
+      run: exit 1
