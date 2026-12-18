@@ -7,7 +7,6 @@ addSbtPlugin("com.eed3si9n"        % "sbt-projectmatrix"   % "0.11.0")
 addSbtPlugin("org.scala-js"        % "sbt-scalajs"         % SbtShared.ScalaJSVersions.current)
 addSbtPlugin("com.github.reibitto" % "sbt-welcome"         % "0.5.0")
 
-addSbtPlugin("org.olegych"                %% "sbt-cached-ci"          % "1.0.4")
 addSbtPlugin("org.scalablytyped.converter" % "sbt-converter"          % "1.0.0-beta43")
 addSbtPlugin("com.evolution"               % "sbt-artifactory-plugin" % "0.0.2")
 

@@ -11,6 +11,7 @@ val akkaHttpVersion = "10.2.9"
 
 addCommandAlias("startAll", "scalaCliRunner/reStart;sbtRunner/reStart;server/reStart;metalsRunner/reStart;client/fastLinkJS")
 addCommandAlias("startAllProd", "scalaCliRunner/reStart;sbtRunner/reStart;metalsRunner/reStart;server/buildTreesitterWasm;server/fullLinkJS/reStart")
+addCommandAlias("ciTest", "balancer/test;instrumentation/test;metalsRunner/test;sbtRunner/test;scalaCliRunner/test;server/test;storage/test;utils/test;publishLocal;sbtRunner/docker/dockerfile;scalaCliRunner/docker/dockerfile;metalsRunner/docker/dockerfile;server/Universal/packageBin")
 
 val yarnBuild = taskKey[Unit]("builds es modules with `yarn build`")
 
@@ -36,15 +37,6 @@ lazy val scastie = project
     ).map(_.project)): _*
   )
   .settings(baseSettings)
-  .settings(
-    cachedCiTestFull := {
-      val _     = cachedCiTestFull.dependsOn(publishLocal).value
-      val __    = (sbtRunner / docker / dockerfile).value
-      val ___   = (scalaCliRunner / docker / dockerfile).value
-      val ____  = (metalsRunner / docker / dockerfile).value
-      val _____ = (server / Universal / packageBin).value
-    }
-  )
   .settings(Deployment.settings(server, sbtRunner, scalaCliRunner, metalsRunner))
 
 lazy val testSettings = Seq(

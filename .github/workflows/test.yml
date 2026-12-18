@@ -35,4 +35,4 @@ jobs:
         apps: sbt bloop
     - name: Run tests
       run: |
-        nix-shell --command "yarn install && sbt -DSnippetsContainerTest.mongo=true cachedCiTest"
+        nix-shell --command "yarn install && sbt -DSnippetsContainerTest.mongo=true ciTest"
