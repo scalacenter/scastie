@@ -44,6 +44,30 @@ object TestUtils extends Assertions with CatsEffectAssertions {
     val dependencies0        = dependencies.map(_.apply(scalaTarget))
     LSPRequestDTO(ScastieMetalsOptions(dependencies0, scalaTarget), offsetParamsComplete, Some("test-user"))
 
+  private object SemVer:
+    def unapply(version: String): Option[(Int, Int, Int)] =
+      version.split("[.-]").take(3).map(_.toIntOption) match
+        case Array(Some(major), Some(minor), Some(patch)) => Some((major, minor, patch))
+        case _                                            => None
+
+  /**
+   * Phrase used by the standard library `println` scaladoc of `scalaTarget` for what is printed.
+   *
+   * scala-library 3.9.1 and 3.10.1 replaced "a newline character" with "a line separator";
+   * Scala 2 and older Scala 3 versions keep the old wording.
+   *
+   * @param scalaTarget target whose standard library documentation is served
+   * @return "a line separator" for 3.9.1+, 3.10.1+ and 3.11+, "a newline character" otherwise
+   */
+  def printlnNewline(scalaTarget: ScalaTarget): String =
+    scalaTarget.scalaVersion match
+      case SemVer(3, 9 | 10, patch) if patch >= 1 => "a line separator"
+      case SemVer(3, minor, _) if minor >= 11     => "a line separator"
+      case _                                      => "a newline character"
+
+  def forEachTarget[A](expected: ScalaTarget => A, targets: List[ScalaTarget] = testTargets): Map[String, A] =
+    targets.map(target => target.scalaVersion -> expected(target)).toMap
+
   def getCompat[A](scalaTarget: ScalaTarget, compat: Map[String, A], default: A): A =
     val binaryScalaVersion = scalaTarget.binaryScalaVersion
     val majorVersion       = binaryScalaVersion.split('.').headOption
