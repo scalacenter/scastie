@@ -7,6 +7,10 @@ on:
 env:
   MUNIT_FLAKY_OK: true
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -42,15 +46,20 @@ jobs:
       uses: supercharge/mongodb-github-action@1.12.1
 
     - uses: cachix/install-nix-action@v24
+      if: matrix.name == 'server'
       with:
         nix_path: nixpkgs=channel:nixos-23.11
-    - uses: VirtusLab/scala-cli-setup@main
+    - uses: VirtusLab/scala-cli-setup@v1.20.0
       with:
         jvm: temurin:17
         apps: sbt bloop
     - name: Run tests
+      if: matrix.name == 'server'
       run: |
         nix-shell --command "yarn install && sbt -DSnippetsContainerTest.mongo=true '${{ matrix.command }}'"
+    - name: Run tests
+      if: matrix.name != 'server'
+      run: sbt '${{ matrix.command }}'
 
   tests:
     if: always()
