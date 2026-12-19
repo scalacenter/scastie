@@ -42,6 +42,8 @@ jobs:
         restore-keys: |
           scalablytyped-${{ runner.os }}-
 
+    - uses: coursier/cache-action@v9.0.1
+
     - name: Start mongodb
       if: matrix.name == 'server'
       uses: supercharge/mongodb-github-action@1.12.1
