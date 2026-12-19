@@ -36,15 +36,6 @@ lazy val scastie = project
     ).map(_.project)): _*
   )
   .settings(baseSettings)
-  .settings(
-    cachedCiTestFull := {
-      val _     = cachedCiTestFull.dependsOn(publishLocal).value
-      val __    = (sbtRunner / docker / dockerfile).value
-      val ___   = (scalaCliRunner / docker / dockerfile).value
-      val ____  = (metalsRunner / docker / dockerfile).value
-      val _____ = (server / Universal / packageBin).value
-    }
-  )
   .settings(Deployment.settings(server, sbtRunner, scalaCliRunner, metalsRunner))
 
 lazy val testSettings = Seq(

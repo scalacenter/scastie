@@ -7,22 +7,67 @@ on:
 env:
   MUNIT_FLAKY_OK: true
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  tests:
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: metals-runner
+            command: metalsRunner/test;metalsRunner/docker/dockerfile
+          - name: sbt-runner
+            command: sbtRunner/test;sbtRunner/docker/dockerfile
+          - name: scala-cli-runner
+            command: scalaCliRunner/test;scalaCliRunner/docker/dockerfile
+          - name: server
+            command: balancer/test;instrumentation/test;server/test;storage/test;utils/test;server/Universal/packageBin
+    name: test (${{ matrix.name }})
+    timeout-minutes: 30
     steps:
     - uses: actions/checkout@v4
 
+    - name: Cache ScalablyTyped
+      if: matrix.name == 'server'
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.ivy2/local/org.scalablytyped
+          ~/.cache/scalablytyped
+        key: scalablytyped-${{ runner.os }}-${{ hashFiles('yarn.lock', 'package.json', 'build.sbt', 'project/plugins.sbt') }}
+        restore-keys: |
+          scalablytyped-${{ runner.os }}-
+
+    - uses: coursier/cache-action@v9.0.1
+
     - name: Start mongodb
+      if: matrix.name == 'server'
       uses: supercharge/mongodb-github-action@1.12.1
 
     - uses: cachix/install-nix-action@v24
+      if: matrix.name == 'server'
       with:
         nix_path: nixpkgs=channel:nixos-23.11
-    - uses: VirtusLab/scala-cli-setup@main
+    - uses: VirtusLab/scala-cli-setup@v1.20.0
       with:
         jvm: temurin:17
-        apps: sbt bloop
+    - uses: sbt/setup-sbt@v1
     - name: Run tests
+      if: matrix.name == 'server'
       run: |
-        nix-shell --command "yarn install && sbt -DSnippetsContainerTest.mongo=true cachedCiTest"
+        nix-shell --command "yarn install && sbt -DSnippetsContainerTest.mongo=true '${{ matrix.command }}'"
+    - name: Run tests
+      if: matrix.name != 'server'
+      run: sbt '${{ matrix.command }}'
+
+  tests:
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+    - if: needs.test.result != 'success'
+      run: exit 1
