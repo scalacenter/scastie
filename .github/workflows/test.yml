@@ -45,8 +45,13 @@ jobs:
     - uses: coursier/cache-action@v9.0.1
 
     - name: Start mongodb
+      id: mongodb
       if: matrix.name == 'server'
       uses: supercharge/mongodb-github-action@1.12.1
+
+    - name: Show mongodb logs
+      if: failure() && steps.mongodb.outcome == 'failure'
+      run: docker ps -a && docker logs mongodb
 
     - uses: cachix/install-nix-action@v24
       if: matrix.name == 'server'
