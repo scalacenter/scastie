@@ -163,7 +163,7 @@ lazy val baseJsSettings = Seq(
         scalaVersion.value match {
           case v if v.startsWith("2.10") => Seq("io.circe" %% "circe-core" % "0.9.3", "io.circe" %%% "circe-generic" % "0.9.3")
           case v if v.startsWith("2.11") => Seq("io.circe" %% "circe-core" % "0.11.2", "io.circe" %%% "circe-generic" % "0.11.2")
-          case _                         => Seq("io.circe" %% "circe-core" % "0.14.6", "io.circe" %%% "circe-generic" % "0.14.6")
+          case _                         => Seq("io.circe" %% "circe-core" % "0.14.17", "io.circe" %%% "circe-generic" % "0.14.17")
         }
       },
       Compile / unmanagedSourceDirectories += (ThisBuild / baseDirectory).value / "runtime-api",

@@ -127,12 +127,12 @@ lazy val metalsRunner = project
       "org.http4s"          %% "http4s-ember-client" % "0.23.24",
       "org.http4s"          %% "http4s-dsl"          % "0.23.24",
       "org.http4s"          %% "http4s-circe"        % "0.23.24",
-      "io.circe"            %% "circe-generic"       % "0.14.6",
+      "io.circe"            %% "circe-generic"       % "0.14.17",
       "com.evolutiongaming" %% "scache"              % "4.2.3",
       "org.scalameta"       %% "munit"               % "0.7.29" % Test,
       "org.typelevel"       %% "munit-cats-effect-3" % "1.0.7"  % Test,
       "org.virtuslab"        % "using_directives"    % "1.1.0",
-      "io.circe" %% "circe-parser" % "0.14.6",
+      "io.circe" %% "circe-parser" % "0.14.17",
       "io.get-coursier" % "interface" % "1.0.29-M3",
     )
   )
@@ -157,7 +157,7 @@ lazy val sbtRunner = project
       "com.github.cb372" %% "scalacache-core" % "0.28.0",
       "com.github.cb372" %% "scalacache-guava" % "0.28.0",
       "org.scalameta" %% "scalafmt-core" % "3.9.2",
-      "io.circe" %% "circe-parser" % "0.14.6"
+      "io.circe" %% "circe-parser" % "0.14.17"
     ),
     docker / imageNames := Seq(
       ImageName(namespace = Some(dockerOrg), repository = "scastie-sbt-runner", tag = Some(gitHashNow)),
@@ -292,7 +292,7 @@ lazy val storage = project
     libraryDependencies ++= Seq(
       "org.mongodb.scala" %% "mongo-scala-driver" % "4.11.1",
       "net.lingala.zip4j"  % "zip4j"              % "2.11.5",
-      "io.circe" %% "circe-parser" % "0.14.6"
+      "io.circe" %% "circe-parser" % "0.14.17"
     )
   )
   .dependsOn(api.jvm(ScalaVersions.jvm), utils, instrumentation)
@@ -338,7 +338,7 @@ lazy val client = project
       "com.github.japgolly.scalajs-react" %%% "core"                        % "2.1.1",
       "com.github.japgolly.scalajs-react" %%% "extra"                       % "2.1.1",
       "org.scala-js"                      %%% "scala-js-macrotask-executor" % "1.1.1",
-      "io.circe"                          %%% "circe-parser"                % "0.14.6",
+      "io.circe"                          %%% "circe-parser"                % "0.14.17",
     )
   )
   .enablePlugins(ScalaJSPlugin)
@@ -366,7 +366,7 @@ lazy val sbtScastie = project
   .settings(
     moduleName := "sbt-scastie",
     sbtPlugin  := true,
-    libraryDependencies += "io.circe" %% "circe-parser" % "0.14.6"
+    libraryDependencies += "io.circe" %% "circe-parser" % "0.14.17"
   )
   .settings(version := versionRuntime)
   .dependsOn(api.jvm(ScalaVersions.sbt))
@@ -397,7 +397,7 @@ lazy val scalaCliRunner = project
       akka("slf4j"),
       "ch.epfl.scala" % "bsp4j" % "2.1.0-M7",
       "org.typelevel" %% "cats-core" % "2.10.0",
-      "io.circe" %% "circe-parser" % "0.14.6",
+      "io.circe" %% "circe-parser" % "0.14.17",
       "io.get-coursier" % "interface" % "1.0.29-M3",
     ),
     docker / imageNames := Seq(
