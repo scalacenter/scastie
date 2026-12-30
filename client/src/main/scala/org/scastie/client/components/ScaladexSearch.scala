@@ -5,6 +5,7 @@ import org.scastie.buildinfo.BuildInfo
 import japgolly.scalajs.react._
 import japgolly.scalajs.react.component.builder.Lifecycle.RenderScope
 import org.scalajs.dom
+import typings.fuseJs.mod.{default => Fuse, IFuseOptions, FuseOptionKeyObject}
 
 import scala.concurrent.Future
 import scala.util.Success
@@ -42,6 +43,9 @@ object ScaladexSearch {
 
   implicit val selectedReusability: Reusability[Selected] =
     Reusability.derive[Selected]
+
+  implicit val resultsReusability: Reusability[SearchResults] =
+    Reusability.derive[SearchResults]
 
   implicit val stateReusability: Reusability[SearchState] =
     Reusability.derive[SearchState]
@@ -131,10 +135,12 @@ object ScaladexSearch {
   private[ScaladexSearch] object SearchState {
     def default: SearchState = {
       SearchState(
-        query = "",
+        results = SearchResults(
+          query = "",
+          projects = List.empty,
+          selecteds = List.empty,
+        ),
         selectedIndex = 0,
-        projects = List.empty,
-        selecteds = List.empty,
       )
     }
   }
@@ -147,9 +153,9 @@ object ScaladexSearch {
     def matches(p: Project, artifact: String) = p == project && release.artifact == artifact
   }
 
-  private[ScaladexSearch] case class SearchState(
+  /** Every copy searches again, so `selectedIndex` stays outside: moving the selection reuses the finished list. */
+  private[ScaladexSearch] case class SearchResults(
       query: String,
-      selectedIndex: Int,
       projects: List[(Project, ScalaTarget)],
       selecteds: List[Selected],
   ) {
@@ -157,22 +163,6 @@ object ScaladexSearch {
     private val selectedProjectsArtifacts = selecteds
       .map(selected => (selected.project, selected.release.artifact, None, selected.release.target))
       .toSet
-
-    private def matchScore(query: String, artifact: String, project: Project): Int = {
-      val queryLower = query.toLowerCase
-      val artifactLower = artifact.toLowerCase
-      val projectLower = project.repository.toLowerCase
-      val orgLower = project.organization.toLowerCase
-
-      (queryLower, artifactLower, projectLower, orgLower) match {
-        case (q, a, _, _) if a == q => 1000
-        case (q, a, _, _) if a.startsWith(q) => 800
-        case (q, a, _, _) if a.contains(q) => 600
-        case (q, _, p, _) if p.contains(q) => 400
-        case (q, _, _, o) if o.contains(q) => 200
-        case _ => 0
-      }
-    }
 
     val search: List[(Project, String, Option[String], ScalaTarget)] = {
       val results = projects
@@ -184,42 +174,77 @@ object ScaladexSearch {
         }
 
       if (query.nonEmpty) {
-        results.sortBy({ case (project, artifact, _, _) =>
-          -matchScore(query, artifact, project)
-        })(Ordering[Int])
+        val jsItems: js.Array[js.Dynamic] = js.Array(results.map { case (project, artifact, _, _) =>
+          js.Dynamic.literal(
+            artifact = artifact,
+            repository = project.repository,
+            organization = project.organization
+          ): js.Dynamic
+        }: _*)
+
+        val options = IFuseOptions[js.Dynamic]()
+          .setKeysVarargs(
+            FuseOptionKeyObject[js.Dynamic]("artifact").setWeight(2.0),
+            FuseOptionKeyObject[js.Dynamic]("repository").setWeight(1.0),
+            FuseOptionKeyObject[js.Dynamic]("organization").setWeight(0.5)
+          )
+          .setThreshold(0.4)
+
+        val fuse = new Fuse(jsItems, options)
+        val fuseResults = fuse.search(query)
+        val found: List[Int] = fuseResults.toList.map(result => result.refIndex.toInt)
+        val isFound = found.toSet
+
+        // Scaladex also matches descriptions, topics and readmes, so the rows that Fuse skips follow at the end.
+        found.map(results) ++ results.zipWithIndex.collect { case (result, index) if !isFound(index) => result }
       } else {
         results.sortBy { case (project, artifact, _, _) =>
           (project.organization, project.repository, artifact)
         }
       }
     }
+  }
+
+  private[ScaladexSearch] case class SearchState(results: SearchResults, selectedIndex: Int) {
+    def query: String = results.query
+    def selecteds: List[Selected] = results.selecteds
+    def search: List[(Project, String, Option[String], ScalaTarget)] = results.search
+
+    def setQuery(query: String): SearchState = {
+      copy(results = results.copy(query = query))
+    }
+
+    def setSelecteds(selecteds: List[Selected]): SearchState = {
+      copy(results = results.copy(selecteds = selecteds))
+    }
+
     def removeSelected(selected: Selected): SearchState = {
-      copy(selecteds = selecteds.filterNot(_.release.matches(selected.release)))
+      setSelecteds(selecteds.filterNot(_.release.matches(selected.release)))
     }
 
     def retainSelecteds(libraries: Set[ScalaDependency]): SearchState = {
-      copy(selecteds = selecteds.filter(selected => libraries.exists(_.matches(selected.release))))
+      setSelecteds(selecteds.filter(selected => libraries.exists(_.matches(selected.release))))
     }
 
     def addSelected(selected: Selected): SearchState = {
-      copy(
-        selecteds = selected :: selecteds.filterNot(_.release.matches(selected.release))
+      setSelecteds(
+        selected :: selecteds.filterNot(_.release.matches(selected.release))
       )
     }
 
     def updateVersion(selected: Selected, version: String): SearchState = {
       val updated = selected.copy(release = selected.release.copy(version = version), options = selected.options.copy(version = version))
-      copy(
-        selecteds = selecteds.filterNot(_.release.matches(updated.release)) :+ updated
+      setSelecteds(
+        selecteds.filterNot(_.release.matches(updated.release)) :+ updated
       )
     }
 
     def setProjects(projects: List[(Project, ScalaTarget)]): SearchState = {
-      copy(projects = projects, selectedIndex = 0)
+      copy(results = results.copy(projects = projects), selectedIndex = 0)
     }
 
     def clearProjects: SearchState = {
-      copy(projects = List(), selectedIndex = 0)
+      setProjects(List())
     }
   }
 
@@ -325,11 +350,11 @@ object ScaladexSearch {
       state.modState(s => s.copy(selectedIndex = index))
 
     def resetQuery: Callback =
-      state.modState(_.copy(query = "")) >> scheduleFetch("")
+      state.modState(_.setQuery("")) >> scheduleFetch("")
 
     def setQuery(e: ReactEventFromInput): Callback = {
       val query = e.target.value
-      state.modState(_.copy(query = query)) >> scheduleFetch(query)
+      state.modState(_.setQuery(query)) >> scheduleFetch(query)
     }
 
     def scheduleFetch(query: String): Callback = Callback {
@@ -464,7 +489,7 @@ object ScaladexSearch {
         addArtifact((toolkitProject, artifact, versionOpt), props.scalaTarget, state, props)
       else
         Callback.traverse(props.libraries.filter(isToolkit).toList)(props.removeScalaDependency(_)) >>
-          state.modState(s => s.copy(selecteds = s.selecteds.filterNot(selected => isToolkit(selected.release))))
+          state.modState(s => s.setSelecteds(s.selecteds.filterNot(selected => isToolkit(selected.release))))
     }
 
     val toolkitSwitchElem = toolkitSwitch(
