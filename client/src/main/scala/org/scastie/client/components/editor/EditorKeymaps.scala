@@ -159,7 +159,10 @@ object KeyBinding {
     val key = new Key("Tab")
     JSKeyBinding()
       .setRun(view =>
-        if (!acceptCompletion(view)) {
+        if (view.state.selection.ranges.exists(r => r.head != r.anchor)) {
+          indentMore(view.asInstanceOf[anon.Dispatch])
+          true
+        } else if (!acceptCompletion(view)) {
           view.dispatch(
             TransactionSpec()
               .setChanges(
