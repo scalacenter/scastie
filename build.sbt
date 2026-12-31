@@ -396,7 +396,7 @@ lazy val scalaCliRunner = project
       akka("cluster"),
       akka("slf4j"),
       "ch.epfl.scala" % "bsp4j" % "2.1.0-M7",
-      "org.typelevel" %% "cats-core" % "2.10.0",
+      "org.typelevel" %% "cats-core" % "2.13.0",
       "io.circe" %% "circe-parser" % "0.14.17",
       "io.get-coursier" % "interface" % "1.0.29-M3",
     ),
