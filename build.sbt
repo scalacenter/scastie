@@ -290,7 +290,7 @@ lazy val storage = project
   .settings(
     scalacOptions += "-Ywarn-unused",
     libraryDependencies ++= Seq(
-      "org.mongodb.scala" %% "mongo-scala-driver" % "4.11.5",
+      "org.mongodb.scala" %% "mongo-scala-driver" % "5.17.0",
       "net.lingala.zip4j"  % "zip4j"              % "2.11.5",
       "io.circe" %% "circe-parser" % "0.14.17"
     )
