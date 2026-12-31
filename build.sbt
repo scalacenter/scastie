@@ -130,7 +130,7 @@ lazy val metalsRunner = project
       "io.circe"            %% "circe-generic"       % "0.14.17",
       "com.evolutiongaming" %% "scache"              % "4.2.3",
       "org.scalameta"       %% "munit"               % "1.3.7" % Test,
-      "org.typelevel"       %% "munit-cats-effect-3" % "1.0.7"  % Test,
+      "org.typelevel"       %% "munit-cats-effect" % "2.2.1"  % Test,
       "org.virtuslab"        % "using_directives"    % "1.1.0",
       "io.circe" %% "circe-parser" % "0.14.17",
       "io.get-coursier" % "interface" % "1.0.29-M3",
