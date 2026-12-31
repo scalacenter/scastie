@@ -121,7 +121,7 @@ lazy val metalsRunner = project
     // TODO: investigate possible solutions to enable metals to be on the newest Scala 3 versions
     scalaVersion := ScalaVersions.prevStableLTS,
     libraryDependencies ++= Seq(
-      "org.scalameta"        % "metals"              % "1.6.7" cross (CrossVersion.for3Use2_13),
+      "org.scalameta"        % "metals"              % "1.6.9" cross (CrossVersion.for3Use2_13),
       "org.eclipse.lsp4j"    % "org.eclipse.lsp4j"   % "1.0.0",
       "org.http4s"          %% "http4s-ember-server" % "0.23.24",
       "org.http4s"          %% "http4s-ember-client" % "0.23.24",
