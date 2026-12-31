@@ -45,7 +45,7 @@ lazy val testSettings = Seq(
 lazy val loggingAndTest = Seq(
   libraryDependencies ++= Seq(
     "ch.qos.logback"              % "logback-classic" % "1.4.14",
-    "com.typesafe.scala-logging" %% "scala-logging"   % "3.9.5",
+    "com.typesafe.scala-logging" %% "scala-logging"   % "3.9.6",
     "io.sentry"                   % "sentry-logback"  % "7.1.0"
   )
 ) ++ testSettings
