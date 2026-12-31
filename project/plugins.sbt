@@ -5,7 +5,7 @@ addSbtPlugin("se.marcuslonnberg"   % "sbt-docker"          % "1.11.0")
 addSbtPlugin("com.eed3si9n"        % "sbt-buildinfo"       % "0.14.0")
 addSbtPlugin("com.eed3si9n"        % "sbt-projectmatrix"   % "0.11.0")
 addSbtPlugin("org.scala-js"        % "sbt-scalajs"         % SbtShared.ScalaJSVersions.current)
-addSbtPlugin("com.github.reibitto" % "sbt-welcome"         % "0.5.0")
+addSbtPlugin("com.github.reibitto" % "sbt-welcome"         % "0.6.0")
 
 addSbtPlugin("org.scalablytyped.converter" % "sbt-converter"          % "1.0.0-beta44")
 addSbtPlugin("com.evolution"               % "sbt-artifactory-plugin" % "0.1.2")
