@@ -133,7 +133,7 @@ lazy val metalsRunner = project
       "org.typelevel"       %% "munit-cats-effect-3" % "1.0.7"  % Test,
       "org.virtuslab"        % "using_directives"    % "1.1.0",
       "io.circe" %% "circe-parser" % "0.14.17",
-      "io.get-coursier" % "interface" % "1.0.29-M3",
+      "io.get-coursier" % "interface" % "1.0.31",
     )
   )
   .enablePlugins(JavaServerAppPackaging, sbtdocker.DockerPlugin)
@@ -398,7 +398,7 @@ lazy val scalaCliRunner = project
       "ch.epfl.scala" % "bsp4j" % "2.1.0-M7",
       "org.typelevel" %% "cats-core" % "2.10.0",
       "io.circe" %% "circe-parser" % "0.14.17",
-      "io.get-coursier" % "interface" % "1.0.29-M3",
+      "io.get-coursier" % "interface" % "1.0.31",
     ),
     docker / imageNames := Seq(
       ImageName(namespace = Some(dockerOrg), repository = "scastie-scala-cli-runner", tag = Some(gitHashNow)),
