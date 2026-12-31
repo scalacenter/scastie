@@ -335,8 +335,8 @@ lazy val client = project
       "vite"
     ),
     libraryDependencies ++= Seq(
-      "com.github.japgolly.scalajs-react" %%% "core"                        % "2.1.2",
-      "com.github.japgolly.scalajs-react" %%% "extra"                       % "2.1.2",
+      "com.github.japgolly.scalajs-react" %%% "core"                        % "2.1.4",
+      "com.github.japgolly.scalajs-react" %%% "extra"                       % "2.1.4",
       "org.scala-js"                      %%% "scala-js-macrotask-executor" % "1.1.1",
       "io.circe"                          %%% "circe-parser"                % "0.14.17",
     )
