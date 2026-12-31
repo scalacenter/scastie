@@ -44,9 +44,9 @@ lazy val testSettings = Seq(
 
 lazy val loggingAndTest = Seq(
   libraryDependencies ++= Seq(
-    "ch.qos.logback"              % "logback-classic" % "1.4.14",
+    "ch.qos.logback"              % "logback-classic" % "1.6.10",
     "com.typesafe.scala-logging" %% "scala-logging"   % "3.9.5",
-    "io.sentry"                   % "sentry-logback"  % "7.1.0"
+    "io.sentry"                   % "sentry-logback"  % "7.22.6"
   )
 ) ++ testSettings
 
@@ -123,14 +123,14 @@ lazy val metalsRunner = project
     libraryDependencies ++= Seq(
       "org.scalameta"        % "metals"              % "1.6.7" cross (CrossVersion.for3Use2_13),
       "org.eclipse.lsp4j"    % "org.eclipse.lsp4j"   % "1.0.0",
-      "org.http4s"          %% "http4s-ember-server" % "0.23.24",
-      "org.http4s"          %% "http4s-ember-client" % "0.23.24",
-      "org.http4s"          %% "http4s-dsl"          % "0.23.24",
-      "org.http4s"          %% "http4s-circe"        % "0.23.24",
+      "org.http4s"          %% "http4s-ember-server" % "0.23.39",
+      "org.http4s"          %% "http4s-ember-client" % "0.23.39",
+      "org.http4s"          %% "http4s-dsl"          % "0.23.39",
+      "org.http4s"          %% "http4s-circe"        % "0.23.39",
       "io.circe"            %% "circe-generic"       % "0.14.17",
       "com.evolutiongaming" %% "scache"              % "4.2.3",
-      "org.scalameta"       %% "munit"               % "0.7.29" % Test,
-      "org.typelevel"       %% "munit-cats-effect-3" % "1.0.7"  % Test,
+      "org.scalameta"       %% "munit"               % "1.3.7" % Test,
+      "org.typelevel"       %% "munit-cats-effect" % "2.2.1"  % Test,
       "org.virtuslab"        % "using_directives"    % "1.1.0",
       "io.circe" %% "circe-parser" % "0.14.17",
       "io.get-coursier" % "interface" % "1.0.29-M3",
@@ -261,10 +261,10 @@ lazy val server = project
       Seq(outputWasmDirectory / treeSitterScalaOutputName, outputWasmDirectory / treeSitterOutputName)
     },
     libraryDependencies ++= Seq(
-      "org.apache.commons"                  % "commons-text"   % "1.11.0",
+      "org.apache.commons"                  % "commons-text"   % "1.15.0",
       "com.typesafe.akka"                  %% "akka-http"      % akkaHttpVersion,
       "com.softwaremill.akka-http-session" %% "core"           % "0.7.1",
-      "ch.megard"                          %% "akka-http-cors" % "1.2.0",
+      "ch.megard"                          %% "akka-http-cors" % "1.3.1",
       "de.heikoseeberger" %% "akka-http-circe" % "1.39.2",
       akka("cluster"),
       akka("slf4j"),
@@ -290,7 +290,7 @@ lazy val storage = project
   .settings(
     scalacOptions += "-Ywarn-unused",
     libraryDependencies ++= Seq(
-      "org.mongodb.scala" %% "mongo-scala-driver" % "4.11.5",
+      "org.mongodb.scala" %% "mongo-scala-driver" % "5.17.0",
       "net.lingala.zip4j"  % "zip4j"              % "2.11.5",
       "io.circe" %% "circe-parser" % "0.14.17"
     )
@@ -396,7 +396,7 @@ lazy val scalaCliRunner = project
       akka("cluster"),
       akka("slf4j"),
       "ch.epfl.scala" % "bsp4j" % "2.1.0-M7",
-      "org.typelevel" %% "cats-core" % "2.10.0",
+      "org.typelevel" %% "cats-core" % "2.13.0",
       "io.circe" %% "circe-parser" % "0.14.17",
       "io.get-coursier" % "interface" % "1.0.29-M3",
     ),
