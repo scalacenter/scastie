@@ -264,7 +264,7 @@ lazy val server = project
       "org.apache.commons"                  % "commons-text"   % "1.11.0",
       "com.typesafe.akka"                  %% "akka-http"      % akkaHttpVersion,
       "com.softwaremill.akka-http-session" %% "core"           % "0.7.1",
-      "ch.megard"                          %% "akka-http-cors" % "1.2.0",
+      "ch.megard"                          %% "akka-http-cors" % "1.3.1",
       "de.heikoseeberger" %% "akka-http-circe" % "1.39.2",
       akka("cluster"),
       akka("slf4j"),
