@@ -156,7 +156,7 @@ lazy val sbtRunner = project
       akka("slf4j"),
       "com.github.cb372" %% "scalacache-core" % "0.28.0",
       "com.github.cb372" %% "scalacache-guava" % "0.28.0",
-      "org.scalameta" %% "scalafmt-core" % "3.9.2",
+      "org.scalameta" %% "scalafmt-core" % "3.9.10",
       "io.circe" %% "circe-parser" % "0.14.17"
     ),
     docker / imageNames := Seq(
