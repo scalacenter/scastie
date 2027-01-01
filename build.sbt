@@ -39,13 +39,13 @@ lazy val scastie = project
   .settings(Deployment.settings(server, sbtRunner, scalaCliRunner, metalsRunner))
 
 lazy val testSettings = Seq(
-  libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.19" % Test
+  libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.20" % Test
 )
 
 lazy val loggingAndTest = Seq(
   libraryDependencies ++= Seq(
     "ch.qos.logback"              % "logback-classic" % "1.4.14",
-    "com.typesafe.scala-logging" %% "scala-logging"   % "3.9.5",
+    "com.typesafe.scala-logging" %% "scala-logging"   % "3.9.6",
     "io.sentry"                   % "sentry-logback"  % "7.1.0"
   )
 ) ++ testSettings
@@ -121,7 +121,7 @@ lazy val metalsRunner = project
     // TODO: investigate possible solutions to enable metals to be on the newest Scala 3 versions
     scalaVersion := ScalaVersions.prevStableLTS,
     libraryDependencies ++= Seq(
-      "org.scalameta"        % "metals"              % "1.6.7" cross (CrossVersion.for3Use2_13),
+      "org.scalameta"        % "metals"              % "1.6.9" cross (CrossVersion.for3Use2_13),
       "org.eclipse.lsp4j"    % "org.eclipse.lsp4j"   % "1.0.0",
       "org.http4s"          %% "http4s-ember-server" % "0.23.24",
       "org.http4s"          %% "http4s-ember-client" % "0.23.24",
@@ -131,7 +131,7 @@ lazy val metalsRunner = project
       "com.evolutiongaming" %% "scache"              % "4.2.3",
       "org.scalameta"       %% "munit"               % "0.7.29" % Test,
       "org.typelevel"       %% "munit-cats-effect-3" % "1.0.7"  % Test,
-      "org.virtuslab"        % "using_directives"    % "1.1.0",
+      "org.virtuslab"        % "using_directives"    % "1.1.4",
       "io.circe" %% "circe-parser" % "0.14.17",
       "io.get-coursier" % "interface" % "1.0.31",
     )
@@ -291,7 +291,7 @@ lazy val storage = project
     scalacOptions += "-Ywarn-unused",
     libraryDependencies ++= Seq(
       "org.mongodb.scala" %% "mongo-scala-driver" % "4.11.5",
-      "net.lingala.zip4j"  % "zip4j"              % "2.11.5",
+      "net.lingala.zip4j"  % "zip4j"              % "2.11.6",
       "io.circe" %% "circe-parser" % "0.14.17"
     )
   )
@@ -335,8 +335,8 @@ lazy val client = project
       "vite"
     ),
     libraryDependencies ++= Seq(
-      "com.github.japgolly.scalajs-react" %%% "core"                        % "2.1.2",
-      "com.github.japgolly.scalajs-react" %%% "extra"                       % "2.1.2",
+      "com.github.japgolly.scalajs-react" %%% "core"                        % "2.1.4",
+      "com.github.japgolly.scalajs-react" %%% "extra"                       % "2.1.4",
       "org.scala-js"                      %%% "scala-js-macrotask-executor" % "1.1.1",
       "io.circe"                          %%% "circe-parser"                % "0.14.17",
     )
@@ -350,7 +350,7 @@ lazy val instrumentation = project
   .settings(loggingAndTest)
   .settings(
     libraryDependencies ++= Seq(
-      "org.scalameta"                 %% "scalameta" % "4.12.6",
+      "org.scalameta"                 %% "scalameta" % "4.12.7",
       "com.googlecode.java-diff-utils" % "diffutils" % "1.3.0"
     )
   )
